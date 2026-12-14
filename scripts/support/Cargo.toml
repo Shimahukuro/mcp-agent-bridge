@@ -1,0 +1,12 @@
+[package]
+name = "mcp-agent-bridge-setup"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+mcp-agent-bridge = { path = "../.." }
+libc = "0.2"
+toml = "1"

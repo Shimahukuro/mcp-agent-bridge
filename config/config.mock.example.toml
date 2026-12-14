@@ -1,0 +1,33 @@
+# 合成データで MCP 接続を確認するための設定。Bridge を --mock で起動する。
+# 通常利用と別のディレクトリへコピーする。相対パスはコピー先の設定ファイルが基準。
+# ディレクトリの準備と接続方法は docs/user-manual.md のモックモードを参照。
+schema_version = 2
+
+[codex]
+# パス検査用。モックの実行中にこのファイルを起動することはない。
+executable = "/usr/bin/true"
+home = "./private/codex-home"
+
+[storage]
+database = "./private/data/jobs.db"
+log_directory = "./private/data/logs"
+# 確認用プロンプトは保存せず、固定の結果本文は sandbox から取得できるようにする。
+retain_prompt = false
+retain_result = true
+
+[workspaces.sandbox]
+path = "./workspaces/sandbox"
+project_id = "sandbox"
+allow_write = true
+allow_model_submission = false
+allow_agent_network = false
+
+[workspaces.sandbox.release]
+result_text = true
+logs = "summary"
+
+[workspaces.audit]
+path = "./workspaces/audit"
+project_id = "audit"
+allow_model_submission = false
+allow_agent_network = false

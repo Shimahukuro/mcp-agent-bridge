@@ -1,0 +1,60 @@
+# 通常利用向け。専用ディレクトリにコピーし、設定値を利用環境に合わせる。
+# 相対パスはコピー先の設定ファイルが基準。準備と接続は docs/user-manual.md を参照。
+schema_version = 2
+
+[server]
+name = "mcp-agent-bridge"
+transport = "stdio"
+
+[codex]
+# 変更必須。既設の Codex CLI の実行ファイル、または npm 版の起動スクリプトの絶対パス。
+executable = "/absolute/path/to/codex"
+home = "./private/codex-home"
+# 指定した Codex CLI で生成する App Server 用スキーマの置き場所。
+schema_directory = "./private/app-server-schema"
+
+[codex.approval]
+# --version で確認した、利用する CLI の版。下記は動作確認済みの版。
+version = "0.172.0"
+# npm 版の JavaScript ランチャーを使用するときは、実際の Node.js の絶対パスで指定。
+# ネイティブ実行ファイルを直接起動するときは interpreter を省略する。
+# interpreter = "/absolute/path/to/node"
+
+[jobs]
+# 単位は秒。待機と、開始後の実行に別の期限がある。
+queue_timeout_seconds = 600
+default_timeout_seconds = 600
+max_timeout_seconds = 3600
+
+[storage]
+database = "./private/data/jobs.db"
+log_directory = "./private/data/logs"
+# 保存領域の上限（バイト）。この例では 1 GiB。
+max_bytes = 1073741824
+warn_capacity_percent = 80
+# プロンプト・結果本文・型付き実行イベントはこの例では保存しない。
+# 結果本文を返すには retain_result と Workspace の result_text を両方 true にする。
+retain_prompt = false
+retain_result = false
+retain_jsonl = false
+
+[sessions]
+# 省略時は期限なし。指定した日数はセッション作成時に保存される。
+# idle_days = 7
+
+[workspaces.sandbox]
+# 初回確認用のディレクトリ。別の作業先を登録するときは path と Project ID を確認する。
+path = "./workspaces/sandbox"
+project_id = "sandbox"
+allow_read = true
+allow_write = false
+# 実モデルを使う場合は、送信してよいデータであることを確認して true に変更する。
+allow_model_submission = false
+allow_agent_network = false
+
+[workspaces.sandbox.release]
+result_text = false
+artifact_metadata = false
+artifact_content = false
+artifact_content_paths = []
+logs = "disabled"
