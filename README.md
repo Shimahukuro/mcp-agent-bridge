@@ -53,6 +53,27 @@ Work の回答が画面から消えた場合は、元の Work セッションで
 | [ユーザーマニュアル](docs/user-manual.md) | 導入、設定、利用方法 |
 | [運用マニュアル](docs/operations-manual.md) | 継続運用、保守、バックアップと障害対応 |
 
+## サポート・問い合わせ
+
+Issue、Pull Request、GitHub Discussions、およびそれらへのコメントは、原則として日本語で記載してください。詳細と例外は[コントリビューションガイド](CONTRIBUTING.md#使用言語)を参照してください。
+
+インストール、設定、操作方法についての質問は、[Q&Aを新規作成](https://github.com/Shimahukuro/mcp-agent-bridge/discussions/new?category=q-a)から投稿してください。リンクを開くと、GitHub DiscussionsのQ&Aカテゴリを選択した新規投稿フォームが表示されます。
+
+質問には、以下の情報を記載すると状況を確認しやすくなります。
+
+- 利用OSとCPUアーキテクチャ
+- MCP Agent Bridgeのバージョン
+- Codex CLIのバージョン
+- 利用しているMCPクライアントとそのバージョン
+- 実行した操作やコマンド
+- 機密情報を除いたエラーメッセージ
+
+不具合報告と機能要望は[GitHub Issues](https://github.com/Shimahukuro/mcp-agent-bridge/issues)を利用してください。
+
+パスワード、APIキー、アクセストークン、認証情報、機密情報を含むプロンプト、セッション履歴、ジョブ実行結果などは、DiscussionやIssueへ投稿しないでください。
+
+脆弱性の可能性がある問題は公開投稿せず、[Security Policy](.github/SECURITY.md)に従ってGitHubのPrivate vulnerability reportingから非公開で報告してください。
+
 ## ライセンス
 
 Copyright (c) 2026 Shimahukuro
